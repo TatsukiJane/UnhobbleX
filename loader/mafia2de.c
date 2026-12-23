@@ -322,7 +322,7 @@ static void install(void)
     GetSystemInfo(&si);
     snprintf(p, sizeof(p), "%sphysx_par.txt", g_dir);
     FILE* f = fopen(p, "r"); if (f) { if (fscanf(f, "%d", &threads) != 1) threads = 0; fclose(f); }
-    int enabled = threads != 1;                                  // 1 = start with the original code; the panel can still switch
+    int enabled = threads > 1;                                   // the panel saves 0 for Original PhysX, else the thread count (as in par.c); it can still switch
     if (threads < 2) threads = 8;
     threads = min(threads, min((int)si.dwNumberOfProcessors, MAX_LANES));
     par_ctl_init(enabled, threads, 0, g_dir);
