@@ -56,6 +56,14 @@
 - Незнакомую сборку PhysX всегда оставлять на оригинальном коде.
 - Смещения общей памяти в `par_ctl.h` и `UnhobbleX.cs` менять только вместе.
 
+## Ветки
+
+- `main` — чистая копия автора (`upstream/main`), своих коммитов в ней нет. Обновить: `git fetch upstream`, затем в `main` — `git merge --ff-only upstream/main` и `git push origin main`.
+- `mine` — наша рабочая версия, из неё собираем и ставим в игру. Новое от автора: `git merge upstream/main` в `mine`.
+- Каждая доработка — в своей ветке от `main`, в `mine` вливается через `git merge --no-ff`. PR автору идёт из ветки доработки, а не из `mine`.
+- `CLAUDE.md` живёт только в `mine`: в PR его не класть, у автора разрешены ровно два .md.
+- PR с Definitive Edition идёт из ветки `mafia2-definitive-edition`. Старая `feat/mafia2-definitive-edition` с теми же правками уже влита в `mine`.
+
 ## Подводные камни
 
 - `tools\vsenv.bat` ничего не делает, если окружение VS уже настроено (`VSCMD_VER`). Для 64-битной сборки переменную сбрасывают в `build_mafia2de.bat`.
