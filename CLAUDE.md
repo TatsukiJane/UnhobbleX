@@ -62,7 +62,7 @@
 - `mine` — наша рабочая версия, из неё собираем и ставим в игру. Новое от автора: `git merge upstream/main` в `mine`.
 - Каждая доработка — в своей ветке от `main`, в `mine` вливается через `git merge --no-ff`. PR автору идёт из ветки доработки, а не из `mine`.
 - `CLAUDE.md` живёт только в `mine`: в PR его не класть, у автора разрешены ровно два .md.
-- PR с Definitive Edition идёт из ветки `mafia2-definitive-edition`. Старая `feat/mafia2-definitive-edition` с теми же правками уже влита в `mine`.
+- PR с Definitive Edition идёт из ветки `mafia2-definitive-edition`.
 
 ## Подводные камни
 
