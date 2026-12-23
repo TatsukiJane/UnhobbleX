@@ -334,9 +334,10 @@ static void install(void)
     cloth_prepare = (cloth_fn)(g_exe + g_sig[CLOTH_PREPARE].rva); cloth_state = (cloth_fn)(g_exe + g_sig[CLOTH_STATE].rva);
     cloth_pre = (cloth_dt_fn)(g_exe + g_sig[CLOTH_PRE].rva); cloth_solve = (cloth_dt_fn)(g_exe + g_sig[CLOTH_SOLVE].rva); cloth_finish = (cloth_dt_fn)(g_exe + g_sig[CLOTH_FINISH].rva);
     fluid_original = (fluid_fn)detour(g_sig[FLUID].rva, 15, (void*)fluid_hook);
-    if (!file_exists("par_nocloth.txt")) cloth_original = (sys_fn)detour(g_sig[CLOTH_SYSTEM].rva, 14, (void*)cloth_hook);
+    // Opt-in: threaded cloth has never run in the game yet, and cloth is not what slows it down.
+    if (file_exists("par_cloth.txt")) cloth_original = (sys_fn)detour(g_sig[CLOTH_SYSTEM].rva, 14, (void*)cloth_hook);
     par_ctl_set_game(PC_GAME_MAFIA);
-    logf_("mafia2de: particles %s, cloth %s, %d threads%s", fluid_original ? "hooked" : "NOT hooked", cloth_original ? "hooked" : "not hooked", threads, g_verify ? " [verification on: slow]" : "");
+    logf_("mafia2de: particles %s, cloth %s, %d threads%s", fluid_original ? "hooked" : "NOT hooked", cloth_original ? "hooked (par_cloth.txt)" : "left to the game", threads, g_verify ? " [verification on: slow]" : "");
 }
 
 BOOL WINAPI DllMain(HINSTANCE dll, DWORD reason, LPVOID reserved)

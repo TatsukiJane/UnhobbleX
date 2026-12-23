@@ -68,8 +68,8 @@ namespace UnhobbleX
             new GameDef { Name = "Mafia II Public Demo", SteamDir = "Mafia II - Public Demo", Tail = "pc", Exe = "mafia2.exe", AppId = 50280, Cloth = true, Bundled = @"..\3rd\PhysX_9.10.0513_SystemSoftware.msi",
                           Effects = "debris, particles and cloth", EffectsPartial = "debris and particles", Hint = "Options → Display → APEX PhysX: Medium or High" },
             // 64-bit, with PhysX 2.8.3 compiled into the exe: UnhobbleX comes in as version.dll, which the exe loads, and patches the exe in memory (loader/mafia2de.c)
-            new GameDef { Name = "Mafia II: Definitive Edition", SteamDir = "Mafia II Definitive Edition", Tail = "pc", Exe = "Mafia II Definitive Edition.exe", AppId = 1030830, SystemLoader = true, Cloth = true,
-                          Loader = "version.dll", LoaderSource = @"loader\mafia2de\version.dll", Effects = "debris, particles and cloth", Hint = "the game's display settings → APEX PhysX" },
+            new GameDef { Name = "Mafia II: Definitive Edition", SteamDir = "Mafia II Definitive Edition", Tail = "pc", Exe = "Mafia II Definitive Edition.exe", AppId = 1030830, SystemLoader = true,
+                          Loader = "version.dll", LoaderSource = @"loader\mafia2de\version.dll", Effects = "debris and particles", Hint = "the game's display settings → APEX PhysX" },
             new GameDef { Name = "Batman: Arkham Asylum GOTY", SteamDir = "Batman Arkham Asylum GOTY", Tail = "Binaries", Exe = "ShippingPC-BmGame.exe", AppId = 35140, SystemLoader = true, RuntimeVersion = "2.8.1", Cloth = true, Bundled = @"..\redist\PhysX_9.08.14_9.09.0814_SystemSoftware.exe",
                           Effects = "debris, particles and cloth", EffectsPartial = "debris and particles", Hint = "Options → Graphics → PhysX: Normal or High" },
             // its own 2.8.4 core in Binaries\Win32 (collision and SPH; docs/ARKHAM_CITY_AUDIT.md)
@@ -686,7 +686,7 @@ namespace UnhobbleX
                 if (g.Def.Loader == "version.dll")
                 {
                     g.CoreOk = PeIdentity(Path.Combine(g.Dir, g.Def.Exe)) == Mafia2DeExe;
-                    g.CoreText = g.CoreOk ? "Verified game build: particle collision and cloth threading. The game always runs its PhysX on the CPU, whatever the NVIDIA setting says."
+                    g.CoreText = g.CoreOk ? "Verified game build: particle collision threading. The game always runs its PhysX on the CPU, whatever the NVIDIA setting says."
                                           : "This build of the game is one UnhobbleX does not know: it will change nothing.";
                     return;
                 }
