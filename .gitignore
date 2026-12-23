@@ -20,6 +20,7 @@ sdk284/
 dist/
 loader/PhysXLoader.dll
 loader/PhysXLoader.dll.*
+loader/mafia2de/
 loader/par_sound.res
 *.dll.before_*
 tools/UnhobbleX/*.png

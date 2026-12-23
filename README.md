@@ -42,6 +42,7 @@ UnhobbleX only patches PhysX builds it recognizes. Unsupported builds are left u
 | Batman: Arkham City GOTY (Steam) | Particle/fluid collision, SPH, and cloth. UnhobbleX+ simplifies dense smoke and lowers cloth update rate (experimental). |
 | Mafia II Classic (Steam) | Particles and cloth on the bundled 2010 PhysX build. |
 | Mafia II Public Demo (Steam) | Same 2010 PhysX build as Mafia II Classic. |
+| Mafia II: Definitive Edition (Steam) | Particle collision, checked against the original code in the built-in benchmark. Cloth stays on the game's own code. UnhobbleX+, the in-game overlay, FPS counter and hotkeys aren't available; switch modes from the panel. |
 | Mirror's Edge | Mostly works, though some frame spikes still. |
 | Cryostasis Tech Demo | Particle/fluid collision and SPH on supported PhysX 2.7.3 builds. |
 
