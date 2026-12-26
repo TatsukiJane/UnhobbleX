@@ -1,0 +1,39 @@
+[b]UnhobbleX for Mafia II: Definitive Edition[/b] runs the game's PhysX particles and cloth on several CPU threads instead of one. Debris and smoke stop dragging the frame rate down, and the physics results stay the same as in the original game.
+
+[size=4][b]Why it helps[/b][/size]
+The Definitive Edition always computes PhysX on the CPU, on a single thread, even if you have an NVIDIA card. In heavy shootouts everything else waits for that thread.
+
+[size=4][b]Results[/b][/size]
+Built-in benchmark, 2560×1440, Ryzen 5 7500F, RTX 5060 Ti, 8 threads, one run each:
+[list]
+[*]Minimum FPS: 23.8 → 55.6
+[*]Longest particle step in a heavy scene: about 15 ms → about 3.3 ms
+[/list]
+Cloth, in a separate test that runs the game's own PhysX code with 14 cloths: 11.9 → 3.7 ms per step. Cloth only gets faster when two or more cloths move at once. The gain in the game itself hasn't been measured.
+
+34,000 particle steps and 1,200 cloth steps were compared with the original code: no differences.
+
+[size=4][b]Requirements[/b][/size]
+[list]
+[*]The Steam version of the game. GOG and Epic copies haven't been tested. On a build it doesn't recognize, the mod changes nothing.
+[*]APEX PhysX turned on in the game's display settings.
+[/list]
+
+[size=4][b]Installation[/b][/size]
+[list=1]
+[*]Close the game.
+[*]Extract the archive into the game folder, the one that contains [b]pc[/b]. [b]version.dll[/b] must end up next to [b]Mafia II Definitive Edition.exe[/b].
+[*]Start the game as usual.
+[/list]
+To check it, open [b]pc\physx_loader.log[/b]: it should say "particles hooked, cloth hooked".
+To change the number of threads, edit [b]pc\physx_par.txt[/b]. 0 turns the mod off.
+To uninstall, delete the files listed in the readme.
+
+[size=4][b]Compatibility[/b][/size]
+No game file is changed: the mod patches the PhysX code in memory. It can't be combined with another mod that also uses [b]version.dll[/b]. Steam Deck and Proton haven't been tested. The mod doesn't connect to the internet.
+
+[size=4][b]Credits and source[/b][/size]
+UnhobbleX is made by [url=https://github.com/villevu/UnhobbleX]villevu[/url] and also supports Metro, Borderlands 2, Batman: Arkham and other PhysX games. This is an unofficial build of a fork that adds the Definitive Edition: [url=https://github.com/TatsukiJane/UnhobbleX/tree/mine]source code[/url]. The same change has been [url=https://github.com/villevu/UnhobbleX/pull/52]offered to the original project[/url]. MIT license.
+
+[size=4][b]AI disclosure[/b][/size]
+The Definitive Edition module, its tests and this description were written with Claude Code (Anthropic Claude). I played the game with the mod on my own PC.

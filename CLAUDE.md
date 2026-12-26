@@ -2,7 +2,7 @@
 
 Форк [villevu/UnhobbleX](https://github.com/villevu/UnhobbleX). Проект ускоряет старый CPU PhysX 2.x в играх: раскладывает расчёт частиц и ткани на несколько потоков, не меняя математику. В форке добавлена 64-битная Mafia II: Definitive Edition.
 
-Публичные документы проекта (на английском): `README.md` для игроков, `DEVELOPMENT.md` для сборки и релиза. Этот файл в релизный список `release/source-files.txt` не добавлять: там разрешены ровно два .md.
+Публичные документы проекта (на английском): `README.md` для игроков, `DEVELOPMENT.md` для сборки и релиза. Этот файл в релизный список `release/source-files.txt` не добавлять: там разрешены ровно три .md: эти два и `CONTRIBUTING.md`.
 
 ## Стек
 
@@ -24,6 +24,7 @@
   - `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test_shortcuts.ps1`
   - `.\scripts\build_shortcuts_test.bat`
   - `.\scripts\build_mafia2de_cloth_test.bat "<папка игры>\pc"` — ткань Definitive Edition против кода игры. Запускает копию exe в `scripts/results`, вместо `WinMain` выполняется тест; саму игру не запускает и не меняет.
+- Мод для Nexus (только Definitive Edition, без панели): zip с `pc/version.dll`, `pc/physx_par.txt`, `UnhobbleX-readme.txt` и `UnhobbleX-LICENSE.txt` (это `LICENSE`). Тексты и настройка лежат в `release/nexus-mafia2de/`, там же описание страницы. Без `physx_par.txt` модуль стартует выключенным.
 - Релиз (локальный, ничего не публикует): `python tools/release.py --version <версия> --ref HEAD`
 
 ## Mafia II: Definitive Edition — как устроено
@@ -61,7 +62,7 @@
 - `main` — чистая копия автора (`upstream/main`), своих коммитов в ней нет. Обновить: `git fetch upstream`, затем в `main` — `git merge --ff-only upstream/main` и `git push origin main`.
 - `mine` — наша рабочая версия, из неё собираем и ставим в игру. Новое от автора: `git merge upstream/main` в `mine`.
 - Каждая доработка — в своей ветке от `main`, в `mine` вливается через `git merge --no-ff`. PR автору идёт из ветки доработки, а не из `mine`.
-- `CLAUDE.md` живёт только в `mine`: в PR его не класть, у автора разрешены ровно два .md.
+- `CLAUDE.md` живёт только в `mine`: в PR его не класть, у автора разрешены ровно три .md.
 - PR с Definitive Edition идёт из ветки `mafia2-definitive-edition`.
 
 ## Подводные камни
