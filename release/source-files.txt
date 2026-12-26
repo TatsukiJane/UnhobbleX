@@ -109,7 +109,9 @@ loader/settled_liquid.h
 loader/ux_fluid.h
 loader/ux_fluid_visual.inl
 scripts/Show-OffscreenForm.ps1
+scripts/build_mafia2de_cloth_test.bat
 scripts/build_shortcuts_test.bat
+scripts/mafia2de_cloth_test.c
 scripts/mode_switch_test.cs
 scripts/shortcuts_test.c
 scripts/test_game_paths.ps1
